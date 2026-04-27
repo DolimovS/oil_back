@@ -9,11 +9,8 @@ if (process.env.ENABLE_BOT === "true") {
   require('./src/bot');
 }
 
-/* ---------------- MIDDLEWARE ---------------- */
-app.options("*", require("./src/middleware/cors"));
-// app.use(require("./src/middleware/cors"));
+app.use(require("./src/middleware/cors"));
 app.use(express.json());
-
 /* ---------------- ROUTES ---------------- */
 app.use("/api/auth", require("./src/routes/auth"));
 app.use("/api/cars", require("./src/routes/car"));
